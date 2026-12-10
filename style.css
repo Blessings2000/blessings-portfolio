@@ -1,5 +1,4 @@
 
-/* ---------- Colors: change these to restyle everything ---------- */
 :root {
   --teal: #000000;
   --teal-light: #000000;
@@ -115,14 +114,54 @@ main { flex: 1; }
 
 footer { padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
 
+/* ---------- Skill bars ---------- */
+.container.wide { max-width: 1000px; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 2.5rem 3.5rem;
+  margin-top: 2.25rem;
+}
+.skill-group h2 {
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--ink);
+  margin: 0 0 .75rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+}
+.skill {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 3rem;
+  align-items: center;
+  gap: .75rem;
+  margin: 1rem 0;
+}
+.skill .name { font-weight: 500; }
+.skill .pct { text-align: right; color: var(--muted); font-size: .95rem; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; }
+.bar span {
+  display: block;
+  height: 100%;
+  width: var(--level);
+  background: var(--c);
+  border-radius: 3px;
+  box-shadow: 0 0 10px var(--c);
+  animation: fill 1s ease-out;
+}
+@keyframes fill { from { width: 0; } }
+
 /* ---------- Phones ---------- */
 @media (max-width: 700px) {
   .nav-inner { flex-direction: column; gap: .5rem; }
   nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
   .hero { flex-direction: column-reverse; text-align: center; }
   .hero .buttons { justify-content: center; }
+  .skill { grid-template-columns: 7.5rem 1fr 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
+  .bar span { animation: none; }
 }
