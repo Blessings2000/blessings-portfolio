@@ -24,3 +24,23 @@ toggle.addEventListener("click", () => {
   applyTheme(next);
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
+
+const buttons = document.querySelectorAll(".btn");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduceMotion) {
+  document.addEventListener("mousemove", event => {
+    buttons.forEach(btn => {
+      const box = btn.getBoundingClientRect();
+      const x = event.clientX - (box.left + box.width / 2);   
+      const y = event.clientY - (box.top + box.height / 2);
+      const distance = Math.hypot(x, y);
+
+      if (distance < 200) {
+        btn.style.transform = translate(${x * 0.3}px, ${y * 0.3}px);
+      } else {
+        btn.style.transform = "";  
+      }
+    });
+  });
+}
