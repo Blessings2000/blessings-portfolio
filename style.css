@@ -165,3 +165,18 @@ footer { padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-siz
   .btn { transition: none; }
   .bar span { animation: none; }
 }
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 480px;
+  margin-top: 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #888;
+  border-radius: 6px;
+}

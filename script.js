@@ -6,7 +6,7 @@ if (hello) {
   hello.textContent = "Good " + part + ", I'm";
 }
 
-// Dark mode toggle: remembers your choice between visits.
+
 const toggle = document.getElementById("theme-toggle");
 const root = document.documentElement;
 
@@ -40,7 +40,7 @@ if (!reduceMotion) {
       const y = event.clientY - (box.top + box.height / 2);
       const distance = Math.hypot(x, y);
 
-      if (distance < 200) {
+      if (distance < 100) {
         btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
       } else {
         btn.style.transform = "";
